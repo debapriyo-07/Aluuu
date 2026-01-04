@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debapriyo Roy | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg-dark: #0b0e14;
+            --card-dark: #161b22;
+            --text-light: #e6edf3;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Gradient Animation */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a2a6c, #b21f1f, #fdbb2d);
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 14, 20, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover { opacity: 1; color: var(--primary); }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .glitch-text {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #00d2ff, #91eae4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-container { font-size: 1.5rem; color: #8b949e; margin-top: 10px; }
+
+        /* Sections */
+        section { padding: 100px 10%; max-width: 1200px; margin: auto; }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        /* Dynamic Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .glitch-text { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-size: 1.5rem; font-weight: bold;">DR<span style="color:var(--primary);">.</span></div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="home">
+    <h1 class="glitch-text" data-aos="zoom-in">Debapriyo Roy</h1>
+    <div class="typing-container">
+        I am a <span id="typed"></span>
+    </div>
+</section>
+
+<section id="about" data-aos="fade-up">
+    <h2>About Me</h2>
+    <p style="font-size: 1.1rem; color: #c9d1d9; max-width: 800px;">
+        I am a Computer Science Engineering student and an aspiring Full-Stack Developer. 
+        Currently interning at <b>YCSAS Pvt. Ltd.</b>, focusing on building scalable web solutions. 
+        I love turning complex problems into simple, beautiful, and intuitive designs.
+    </p>
+</section>
+
+<section id="skills">
+    <h2 data-aos="fade-right">Core Expertise</h2>
+    <div id="skillsContainer" class="grid-container">
+        </div>
+</section>
+
+<section id="projects">
+    <h2 data-aos="fade-right">Featured Projects</h2>
+    <div id="projectsContainer" class="grid-container">
+        </div>
+</section>
+
+<section id="contact" data-aos="fade-up">
+    <h2>Get In Touch</h2>
+    <div class="card" style="max-width: 500px;">
+        <p>Currently looking for new opportunities and collaborations!</p>
+        <div style="margin-top: 20px;">
+            <p>📧 droy03092@gmail.com</p>
+            <p>📞 +91 90510 70120</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Debapriyo Roy | Developed with ❤️
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Initialize AOS (Animate on Scroll)
+    AOS.init({ duration: 1000, once: true });
+
+    // Initialize Typing Effect
+    new Typed('#typed', {
+        strings: ['Web Developer', 'React Enthusiast', 'UI/UX Designer', 'Computer Science Student'],
+        typeSpeed: 50,
+        backSpeed: 30,
+        loop: true
+    });
+
+    // Dynamic Skill Injection
+    const skills = [
+        { name: "Frontend", tools: ["HTML5", "CSS3", "React.js"] },
+        { name: "Backend", tools: ["Node.js", "Express"] },
+        { name: "Tools", tools: ["Git", "GitHub", "VS Code"] },
+        { name: "Design", tools: ["Figma", "Responsive Design"] }
+    ];
+
+    const skillsContainer = document.getElementById('skillsContainer');
+    skills.forEach(skill => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.setAttribute('data-aos', 'flip-left');
+        div.innerHTML = `
+            <h3 style="margin-bottom:15px; color:var(--primary)">${skill.name}</h3>
+            ${skill.tools.map(t => `<span class="skill-tag">${t}</span>`).join('')}
+        `;
+        skillsContainer.appendChild(div);
+    });
+
+    // Dynamic Projects Injection
+    const projects = [
+        { title: "Portfolio 2.0", desc: "Advanced glassmorphism portfolio with AOS and Typed.js" },
+        { title: "Internship Dashboard", desc: "Internal tracking system developed during YCSAS internship" },
+        { title: "Social Connect", desc: "A responsive UI concept for a modern networking app" }
+    ];
+
+    const projectsContainer = document.getElementById('projectsContainer');
+    projects.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.setAttribute('data-aos', 'fade-up');
+        div.innerHTML = `
+            <h3>${p.title}</h3>
+            <p style="color:#8b949e; margin-top:10px;">${p.desc}</p>
+            <div style="margin-top:15px; color:var(--primary); font-size:0.8rem; font-weight:bold;">VIEW PROJECT →</div>
+        `;
+        projectsContainer.appendChild(div);
+    });
+</script>
+
+</body>
+</html>
